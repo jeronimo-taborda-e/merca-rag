@@ -19,8 +19,10 @@ RUN pip install --index-url https://download.pytorch.org/whl/cpu torch torchvisi
 
 COPY requirements.txt /tmp/requirements.txt
 RUN pip install -r /tmp/requirements.txt
+# Modelo de spaCy en español (separación en oraciones para el chunking)
+RUN python -m spacy download es_core_news_sm
 # Verificacion en tiempo de build: si la importacion falla, la imagen no se construye
-RUN python -c "from sentence_transformers import SentenceTransformer; print('sentence-transformers OK')"
+RUN python -c "from sentence_transformers import SentenceTransformer; import spacy; spacy.load('es_core_news_sm'); import scipy.stats, openai; print('Dependencias OK')"
 
 # Usuario sin privilegios (UID 1000) para evitar problemas de permisos en las
 # carpetas montadas
