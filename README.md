@@ -49,6 +49,25 @@ Requisitos: Docker Desktop (con WSL 2 en Windows), 8 GB de RAM, unos 6 GB de dis
    `00_arranque_docker` → `01_rag_multimodal_mercarag` → `02_experimento_chunking`.
 5. Para DBeaver o pgAdmin: `localhost`, puerto `5434`, credenciales de `.env`.
 
+## Chatbox web
+
+El chatbox local usa el mismo RAG que el notebook y ofrece texto → texto,
+texto → imagen, imagen → imagen e imagen → texto. Las consultas con imágenes
+usan el archivo solo mientras dura la búsqueda.
+Desde la raíz del proyecto, constrúyalo e inícielo con:
+
+```
+docker compose up -d --build chatbox
+```
+
+Abra http://localhost:8501. Si `GROQ_API_KEY` está vacío, el chatbox aún permite
+probar la recuperación y ver las fuentes e imágenes, pero no redacta respuestas
+de texto con un LLM.
+Después de agregar una clave autorizada a `.env`, recree el servicio con el mismo
+comando para que Docker la cargue. No comparta la clave.
+
+Para apagar solo el chatbox, ejecute `docker compose stop chatbox`.
+
 `schema.sql` y los datos solo se cargan cuando el volumen de la base está vacío. Si cambia el esquema o la contraseña, recree la base (borra los datos):
 
 ```
