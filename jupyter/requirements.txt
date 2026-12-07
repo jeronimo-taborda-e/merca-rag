@@ -2,6 +2,7 @@
 
 jupyterlab>=4.2,<5
 ipywidgets>=8.1,<9
+streamlit>=1.40,<2
 
 # Base de datos
 psycopg2-binary>=2.9.10,<3
